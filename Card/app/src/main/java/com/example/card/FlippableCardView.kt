@@ -7,6 +7,7 @@ import android.content.Context
 import android.util.AttributeSet
 import android.view.LayoutInflater
 import android.view.View
+import android.view.animation.AccelerateDecelerateInterpolator
 import android.widget.FrameLayout
 
 class FlippableCardView @JvmOverloads constructor(
@@ -60,6 +61,7 @@ class FlippableCardView @JvmOverloads constructor(
         
         val outAnimator = ObjectAnimator.ofFloat(frontView, "rotationY", 0f, 90f)
         outAnimator.duration = 600
+        outAnimator.interpolator = AccelerateDecelerateInterpolator()
         
         outAnimator.addListener(object : AnimatorListenerAdapter() {
             override fun onAnimationEnd(animation: Animator) {
@@ -68,6 +70,7 @@ class FlippableCardView @JvmOverloads constructor(
                 
                 val inAnimator = ObjectAnimator.ofFloat(backView, "rotationY", -90f, 0f)
                 inAnimator.duration = 600
+                inAnimator.interpolator = AccelerateDecelerateInterpolator()
                 
                 inAnimator.addListener(object : AnimatorListenerAdapter() {
                     override fun onAnimationEnd(animation: Animator) {
@@ -88,6 +91,7 @@ class FlippableCardView @JvmOverloads constructor(
 
         val outAnimator = ObjectAnimator.ofFloat(backView, "rotationY", 0f, -90f)
         outAnimator.duration = 600
+        outAnimator.interpolator = AccelerateDecelerateInterpolator()
 
         outAnimator.addListener(object : AnimatorListenerAdapter() {
             override fun onAnimationEnd(animation: Animator) {
@@ -96,6 +100,7 @@ class FlippableCardView @JvmOverloads constructor(
                 
                 val inAnimator = ObjectAnimator.ofFloat(frontView, "rotationY", 90f, 0f)
                 inAnimator.duration = 600
+                inAnimator.interpolator = AccelerateDecelerateInterpolator()
                 
                 inAnimator.addListener(object : AnimatorListenerAdapter() {
                     override fun onAnimationEnd(animation: Animator) {
